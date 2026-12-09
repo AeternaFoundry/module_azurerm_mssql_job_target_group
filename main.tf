@@ -14,5 +14,15 @@ resource "azurerm_mssql_job_target_group" "mssql_job_target_groups" {
       server_name       = job_target.value.server_name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
